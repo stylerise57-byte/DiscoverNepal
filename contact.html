@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Discover Nepal</title>
+<link rel="icon" href="images/logo/mainLogo.png">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Poppins', sans-serif; background:#fff; color:#222; line-height:1.7; }
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+  position:fixed; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between;
+  padding:18px 28px; background:rgba(0,0,0,0.6); z-index:1000; backdrop-filter: blur(8px); transition:background .3s, padding .3s;
+}
+.navbar.scrolled{ background:rgba(0,0,0,0.9); padding:10px 20px;}
+.logo{ font-weight:700; font-size:1.25rem; display:flex; align-items:center; gap:8px; color:#fff; }
+.nav-links{ display:flex; gap:24px; align-items:center; }
+.nav-links a{ color:#fff; font-weight:600; }
+.nav-links a:hover{ color:#ffd700; }
+
+.hamburger{ display:none; width:42px; height:42px; background:transparent; border:1px solid rgba(255,255,255,0.2); border-radius:8px; justify-content:center; align-items:center; font-size:1.3rem; color:#fff; cursor:pointer; }
+.nav-drawer{ display:flex; flex-direction:column; gap:8px; position:fixed; top:64px; right:20px; background:rgba(0,0,0,0.95); padding:12px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.6); z-index:1200; }
+.nav-drawer[hidden]{ display:none; }
+.nav-drawer a{ padding:8px 12px; color:#fff; }
+.nav-drawer a:hover{ color:#ffd700; }
+
+@media(max-width:768px){ .nav-links{ display:none; } .hamburger{ display:flex; } }
+
+/* ---------- TOUR PACKAGES ---------- */
+.tour-packages * { box-sizing: border-box; }
+
+.tour-packages { font-family: "Poppins", sans-serif; background-color: #f7f8fa; color: #111; display: flex; flex-direction: column; align-items: center; padding: 2rem; margin-top: 4rem; }
+
+.tour-title { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center; }
+.tour-subtitle { font-size: 1rem; color: #555; text-align: center; max-width: 600px; margin-bottom: 2.5rem; }
+
+.tour-cards { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: stretch; }
+
+.tour-card { background: #fff; border: 1px solid #ddd; border-radius: 12px; width: 320px; padding: 2rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease; position: relative; }
+
+.tour-badge { display: inline-block; background: #f3f4f6; color: #111; font-size: 0.8rem; border-radius: 8px; padding: 4px 10px; margin-bottom: 10px; font-weight: 500; }
+
+.tour-popular::before { content: "Most Popular"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 10px; }
+
+.tour-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 600; }
+
+.tour-price { font-size: 2.2rem; font-weight: 700; margin-top: 0.5rem; }
+
+.tour-duration { font-size: 0.95rem; margin-bottom: 1rem; color: #555; }
+
+.tour-features { list-style: none; margin-bottom: 1.5rem; }
+.tour-features li { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.tour-features li::before { content: "✔"; color: #27ae60; font-weight: bold; }
+
+.tour-btn { display: block; width: 100%; padding: 0.8rem; border: none; border-radius: 8px; background: #111; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; text-align: center; border: 3px solid black; }
+.tour-btn:hover { background: #fefefe; color: black; }
+
+.tour-highlight { border: 2px solid #000; }
+/* Popup Notification */
+.popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s ease, top 0.5s ease;
+}
+
+/* Success = green */
+.popup.success {
+  background: #28a745;
+  box-shadow: 0 5px 20px rgba(40,167,69,0.25);
+}
+
+/* Error = red */
+.popup.error {
+  background: #dc3545;
+  box-shadow: 0 5px 20px rgba(220,53,69,0.25);
+}
+
+/* Show */
+.popup.show {
+  opacity: 1;
+  top: 40px;
+}
+
+@media (max-width: 950px) { .tour-cards { flex-direction: column; align-items: center; } }
+
+/* ---------- CONTACT FORM ---------- */
+.container { max-width:900px; margin:120px auto 60px; padding:0 20px; }
+.contact-section { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:40px; }
+.contact-info h3 { color:#1a237e; margin-bottom:15px; font-size:1.5rem; }
+.contact-info p { margin-bottom:10px; font-size:1.1rem; }
+.contact-form { padding:25px; background:#f8f8f8; border-radius:10px; }
+.contact-form input, .contact-form textarea { width:100%; padding:12px; margin:8px 0 15px; border:1px solid #ccc; border-radius:6px; font-size:1rem; }
+.contact-form input:focus, .contact-form textarea:focus { outline:2px solid #071902; border-color:#34d00d; }
+.contact-form button { width:100%; background:#000000; color:#fff; font-weight:600; border:none; border-radius:6px; padding:12px; cursor:pointer;border: 2px solid black;transition: 0.1s ease-in; }
+.contact-form button:hover{
+  cursor: pointer;
+  background-color: white;
+  color: black;
+  transform: scale(1.01);
+}
+
+.contact-info a{ font-size: 1.3rem; text-decoration: none; color: inherit; font-weight: bolder; }
+.contact-info span{ transition: 0.1s ease-in; }
+.contact-info span:hover{ transform: scale(1.05); text-decoration: underline; }
+
+.social-handles img { width:50px; height:50px; }
+
+textarea{ resize: none; }
+
+.footer{ background:#111; color:#fff; padding:40px 6%; font-family:'Poppins',sans-serif;}
+.footer-bottom{ text-align:center; margin-top:30px; color:#888;}
+.footer a{ color:#d37474; }
+
+@media(max-width:768px){ .contact-section{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<!-- PRELOADER -->
+<div id="preloader" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9999;transition:opacity .6s ease;">
+  <div class="spinner" style="width:50px;height:50px;border:5px solid #ffb74d;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div>
+  <div class="loader-text" style="margin-top:12px;color:#ffb74d;font-weight:700;">Discover Nepal</div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+  const preloader = document.getElementById('preloader');
+  preloader.style.opacity='0';
+  preloader.style.visibility='hidden';
+  preloader.style.pointerEvents='none';
+});
+
+// Spinner rotation animation
+const style=document.createElement('style');
+style.innerHTML='@keyframes spin{to{transform:rotate(360deg);}}';
+document.head.appendChild(style);
+function showPopup(message, type = "success") {
+    const popup = document.getElementById("formPopup");
+    popup.textContent = message;
+
+    // Reset previous classes
+    popup.className = "popup";
+
+    // Add type and show
+    popup.classList.add(type, "show");
+
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 3000);
+}
+
+// Example: AJAX form submission
+document.getElementById("contactForm")?.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch("submit_contact.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "SUCCESS") {
+            showPopup("Form submitted successfully!", "success");
+            this.reset();
+        } else {
+            showPopup("There was a problem submitting the form.", "error");
+        }
+    })
+    .catch(() => {
+        showPopup("Server error. Please try again.", "error");
+    });
+});
+
+</script>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <img src="images/logo/mainlogo.png" alt="Logo" style="height:40px;">
+    <span>Discover Nepal</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="travelTips.html">Travel Tips</a>
+    <a href="privacy&policy.html">Privacy Policy</a>
+  </div>
+  <div class="hamburger" id="hamburger">&#9776;</div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <a href="index.html">Home</a>
+    <a href="travelTips.html">Travel Tips</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+</nav>
+
+<!-- Contact Section -->
+<div class="container">
+  <div class="contact-section">
+    <div class="contact-info">
+      <h3>Contact Info</h3>
+      <p><strong>Email:</strong> discovernepal22@gmail.com</p>
+      <p><strong>Phone:</strong> +977-9843712865</p>
+      <p><strong>Location:</strong> Kathmandu, Nepal</p>
+      <p>Our team is happy to assist you with trip planning, inquiries, and bookings.</p>
+
+      <div class="social-handles" style="margin-top:30px;">
+        <h3 style="color:#1a237e; margin-bottom:12px;">Our Social Handles</h3>
+        <div style="display:flex; flex-direction:column; gap:15px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="images/logo/insta.png" alt="Instagram">
+            <span style="font-size:1.1rem; color:#222;"><a href="https://www.instagram.com/_disovernepal/">Discover Nepal</a></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="images/logo/youtube.jpg" alt="YouTube">
+            <span style="font-size:1.1rem; color:#222;"><a href="https://www.youtube.com/@DiscoverNepal-o7x4i">Discover Nepal</a></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="images/logo/x.webp" alt="X/Twitter">
+            <span style="font-size:1.1rem; color:#222;"><a href="https://x.com/discover_n37817">Discover Nepal</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+      <input type="text" id="subject" name="subject" placeholder="Subject" required>
+      <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+ <p style="font-size: 1.1rem; justify-content: center; align-items: center;display: flex;margin-top: 2.5rem;font-weight: 600;">*packages below</p>
+  <!-- Tour Packages Section -->
+  <section class="tour-packages">
+    <h2 class="tour-title">Tour Packages</h2>
+    <p class="tour-subtitle">Choose from our carefully curated tour packages designed to give you the best Nepal experience.</p>
+
+    <div class="tour-cards">
+      <!-- CARD 1 -->
+      <div class="tour-card">
+        <span class="tour-badge">Cultural</span>
+        <h3>Essential Nepal</h3>
+        <p class="tour-price">$899 <span style="font-size:1rem;">/ person</span></p>
+        <p class="tour-duration">7 Days</p>
+        <ul class="tour-features">
+          <li>Kathmandu city tour</li>
+          <li>Bhaktapur & Patan visits</li>
+          <li>Swayambhunath Temple</li>
+          <li>Hotel accommodations</li>
+          <li>Daily breakfast</li>
+          <li>English-speaking guide</li>
+        </ul>
+        <button class="tour-btn">Book Now</button>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="tour-card tour-highlight tour-popular">
+        <span class="tour-badge">Trekking</span>
+        <h3>Himalayan Adventure</h3>
+        <p class="tour-price">$1899 <span style="font-size:1rem;">/ person</span></p>
+        <p class="tour-duration">14 Days</p>
+        <ul class="tour-features">
+          <li>Everest Base Camp trek</li>
+          <li>Scenic mountain flights</li>
+          <li>Experienced trekking guides</li>
+          <li>Tea house accommodations</li>
+          <li>All meals during trek</li>
+        </ul>
+        <button class="tour-btn">Book Now</button>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="tour-card">
+        <span class="tour-badge">Premium</span>
+        <h3>Complete Nepal Experience</h3>
+        <p class="tour-price">$2499 <span style="font-size:1rem;">/ person</span></p>
+        <p class="tour-duration">21 Days</p>
+        <ul class="tour-features">
+          <li>Kathmandu & Pokhara tours</li>
+          <li>Annapurna Circuit trek</li>
+          <li>Chitwan jungle safari</li>
+          <li>Luxury accommodations</li>
+          <li>All meals included</li>
+          <li>Private transportation</li>
+          <li>Cultural performances</li>
+        </ul>
+        <button class="tour-btn">Book Now</button>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="tour-card">
+        <span class="tour-badge">Custom</span>
+        <h3>Custom Inquiry</h3>
+        <p class="tour-price">—</p>
+        <p class="tour-duration">Flexible</p>
+        <ul class="tour-features">
+          <li>Choose your destinations</li>
+          <li>Custom itinerary</li>
+          <li>Flexible duration</li>
+        </ul>
+        <button class="tour-btn">Book Now</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-bottom">
+    &copy; 2025 Discover Nepal | <a href="index.html">Back to Home</a>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { 
+  if(window.scrollY > 50) navbar.classList.add('scrolled'); 
+  else navbar.classList.remove('scrolled'); 
+});
+
+const hamburger = document.getElementById('hamburger');
+const navDrawer = document.getElementById('nav-drawer');
+hamburger.addEventListener('click', () => { 
+  if(navDrawer.hasAttribute('hidden')) navDrawer.removeAttribute('hidden'); 
+  else navDrawer.setAttribute('hidden',''); 
+});
+document.querySelectorAll('.nav-drawer a').forEach(link => { 
+  link.addEventListener('click', () => navDrawer.setAttribute('hidden','')); 
+});
+
+// Tour package buttons
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".tour-btn");
+
+  const packages = [
+    { name: "Essential Nepal", duration: "7 Days", price: "$899", type: "fixed" },
+    { name: "Himalayan Adventure", duration: "14 Days", price: "$1,899", type: "fixed" },
+    { name: "Complete Nepal Experience", duration: "21 Days", price: "$2,499", type: "fixed" },
+    { name: "Custom", duration: "Flexible", price: "Quoted", type: "custom",
+      options: [
+        "Essential Nepal","Himalayan Adventure","Complete Nepal Experience",
+        "Mount Everest Base Camp","Kathmandu Valley","Pokhara",
+        "Annapurna Circuit","Culture Tour","Custom Package"
+      ]
+    }
+  ];
+
+  buttons.forEach((btn, index) => {
+    btn.addEventListener("click", () => {
+      const pkg = packages[index];
+      if(pkg.type === "fixed") {
+        const url = `booknow.html?name=${encodeURIComponent(pkg.name)}&duration=${encodeURIComponent(pkg.duration)}&price=${encodeURIComponent(pkg.price)}`;
+        window.location.href = url;
+      } else if(pkg.type === "custom") {
+        const options = pkg.options.map(encodeURIComponent).join(",");
+        const url = `booknow.html?custom=1&options=${options}&duration=${encodeURIComponent(pkg.duration)}&price=${encodeURIComponent(pkg.price)}`;
+        window.location.href = url;
+      }
+    });
+  });
+});
+
+</script>
+<!-- Popup Notification -->
+<div id="formPopup" class="popup"></div>
+
+</body>
+</html>

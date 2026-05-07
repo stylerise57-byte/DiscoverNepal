@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dare to Discover Nepal - Discover Nepal</title>
+<link rel="icon" href="images/logo/mainLogo.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#222;line-height:1.7;}
+html{scroll-behavior:smooth;}
+
+/* ---------- NAVBAR ---------- */
+.navbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+padding:18px 28px;background:rgba(0,0,0,0.6);z-index:1000;backdrop-filter:blur(8px);transition:background .3s,padding .3s;}
+.navbar.scrolled{background:rgba(0,0,0,0.9);padding:10px 20px;}
+.logo{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:8px;color:#fff;}
+.nav-links{display:flex;gap:24px;align-items:center;}
+.nav-links a{color:#fff;font-weight:600;text-decoration:none;}
+.nav-links a:hover{color:#ffd700;}
+.hamburger{display:none;width:42px;height:42px;background:transparent;border:1px solid rgba(255,255,255,0.2);
+border-radius:8px;justify-content:center;align-items:center;font-size:1.3rem;color:#fff;cursor:pointer;}
+.nav-drawer{display:flex;flex-direction:column;gap:8px;position:fixed;top:64px;right:20px;background:rgba(0,0,0,0.95);
+padding:12px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.6);z-index:1200;}
+.nav-drawer[hidden]{display:none;}
+.nav-drawer a{padding:8px 12px;color:#fff;}
+.nav-drawer a:hover{color:#ffd700;}
+@media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;width:100%;background:url('images/webpage_images/discovernepal/main-img.jpg')center/cover no-repeat;
+display:flex;align-items:flex-end;justify-content:flex-end;padding:40px;color:#fff;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.4);z-index:0;}
+.hero-info{position:relative;max-width:500px;z-index:1;text-align:right;opacity:0;animation:fadeIn 1.8s ease forwards;}
+.hero-info h2{font-size:3rem;margin-bottom:20px;color:#11f6b1;}
+.hero-info p{font-size:1.3rem;line-height:1.8;color:#fff;}
+.hero-info .hero-btn{margin-top:20px;padding:12px 25px;font-weight:700;color:#000;background:#3adeac;border:none;
+border-radius:12px;cursor:pointer;position:relative;overflow:hidden;}
+.hero-info .hero-btn::before{content:"";position:absolute;inset:0;border:2px solid #90802a;border-radius:12px;transform:scaleX(0);
+transform-origin:left;transition:transform 1s ease;}
+.hero-info .hero-btn.animate::before{transform:scaleX(1);}
+.hero-btn:hover{background-color:#09adaa;}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);}}
+
+/* Scroll Down */
+.scroll-down{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);text-align:center;color:#fff;
+font-weight:600;animation:bounce 2s infinite;z-index:2;}
+.scroll-down .arrow{font-size:2rem;margin-top:5px;}
+.scroll-down a{color:#fff;text-decoration:none;}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0);}
+40%{transform:translateX(-50%) translateY(-10px);}
+60%{transform:translateX(-50%) translateY(-5px);}}
+
+/* ---------- CONTENT ---------- */
+.info-section{max-width:1000px;margin:40px auto;padding:0 20px;}
+.info-section h3{color:#1a237e;font-size:1.8rem;margin-bottom:12px;}
+.info-section p{font-size:1.15rem;}
+
+.activity-section{width:100%;margin:50px 0;padding:0 20px;}
+.activity-section img{width:100%;display:block;border-radius:8px;}
+.activity-section h4{margin-top:10px;font-size:1.5rem;color:#0a3f5f;}
+.activity-section p{margin:10px 0;}
+.map-btn{display:flex;align-items:center;gap:6px;background:#fff;color:#222;font-weight:bold;padding:8px 12px;
+border:none;border-radius:8px;cursor:pointer;}
+.map-btn img{width:20px;height:20px;}
+
+/* ---------- FOOTER ---------- */
+.footer{background:#111;color:#fff;padding:40px 6%;font-family:'Poppins',sans-serif;}
+.footer-bottom{text-align:center;margin-top:30px;color:#888;}
+.footer a{color:#d37474;}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9999;transition:opacity .6s ease;">
+  <div class="spinner" style="width:50px;height:50px;border:5px solid #ffb74d;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div>
+  <div class="loader-text" style="margin-top:12px;color:#ffb74d;font-weight:700;">Discover Nepal</div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+  const pre=document.getElementById('preloader');
+  pre.style.opacity='0';pre.style.visibility='hidden';pre.style.pointerEvents='none';
+});
+const s=document.createElement('style');s.innerHTML='@keyframes spin{to{transform:rotate(360deg);}}';document.head.appendChild(s);
+</script>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="logo"><img src="images/logo/mainlogo.png" alt="Logo" style="height:40px;"><span>Discover Nepal</span></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="travelTips.html">Travel Tips</a>
+  </div>
+  <div class="hamburger" id="hamburger">&#9776;</div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="travelTips.html">Travel Tips</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-info">
+    <h2>Dare to Discover Nepal</h2>
+    <p>Embark on Nepal’s must-do adventures—from mountains to sky—to experience the heartbeat of the Himalayas.</p>
+    <button class="hero-btn">Explore Activities</button>
+  </div>
+  <div class="scroll-down">
+    <a href="#activities" class="arrow">&#x2193;</a>
+    <div>Adventure awaits below</div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="info-section">
+  <h3>Adventure Overview</h3>
+  <p>These are the essential experiences every traveler must try in Nepal — a perfect blend of thrill, nature, and culture.</p>
+</section>
+
+<!-- MUST-DO ACTIVITIES -->
+<section id="activities" class="info-section">
+<h3>Must-Do Adventure Activities</h3>
+
+<div class="activity-section">
+  <img src="images/webpage_images/trekking/main-img.jpg" alt="Trekking in Nepal">
+  <h4>Trekking</h4>
+  <p>Hike world-famous trails like Everest Base Camp, Annapurna Circuit, and Langtang Valley — the soul of Himalayan adventure.</p>
+  <button class="map-btn" onclick="window.open('trekking.html','_blank')">
+    <img src="images/google_maps.webp" alt=""> Learn More
+  </button>
+</div>
+
+<div class="activity-section">
+  <img src="images/webpage_images/paragliding/main_img.jpg" alt="Paragliding in Pokhara">
+  <h4>Paragliding</h4>
+  <p>Soar above Pokhara’s sky with stunning views of Phewa Lake and the Annapurna range — an unforgettable aerial experience.</p>
+  <button class="map-btn" onclick="window.open('paragliding.html','_blank')">
+    <img src="images/google_maps.webp" alt=""> Learn More
+  </button>
+</div>
+
+<div class="activity-section">
+  <img src="images/webpage_images/rafting/main_img.jpg" alt="Rafting in Nepal">
+  <h4>Whitewater Rafting</h4>
+  <p>Paddle through the wild rapids of Trishuli and Bhote Koshi rivers — adventure and nature in perfect harmony.</p>
+  <button class="map-btn" onclick="window.open('rafting.html','_blank')">
+    <img src="images/google_maps.webp" alt=""> Learn More
+  </button>
+</div>
+
+<div class="activity-section">
+  <img src="images/webpage_images/bungee/main-img.jpg" alt="Bungee Jump in Nepal">
+  <h4>Bungee Jump</h4>
+  <p>Take the leap at the Bhote Koshi gorge or Kushma bridge — Nepal’s ultimate heart-stopping thrill.</p>
+  <button class="map-btn" onclick="window.open('bungee.html','_blank')">
+    <img src="images/google_maps.webp" alt=""> Learn More
+  </button>
+</div>
+
+<div class="activity-section">
+  <img src="images/webpage_images/zipline/macchapuchre.webp" alt="Zipline in Nepal">
+  <h4>Zipline</h4>
+  <p>Fly across valleys at incredible speeds on the world’s steepest zipline in Pokhara.</p>
+  <button class="map-btn" onclick="window.open('zipline.html','_blank')">
+    <img src="images/google_maps.webp" alt=""> Learn More
+  </button>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-bottom">
+    &copy; 2025 Discover Nepal | <a href="index.html">Back to Home</a>
+  </div>
+</footer>
+
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{if(window.scrollY>50)navbar.classList.add('scrolled');else navbar.classList.remove('scrolled');});
+const hamburger=document.getElementById('hamburger'),drawer=document.getElementById('nav-drawer');
+hamburger.addEventListener('click',()=>{drawer.toggleAttribute('hidden');});
+document.querySelectorAll('.nav-drawer a').forEach(a=>a.addEventListener('click',()=>drawer.setAttribute('hidden','')));
+window.addEventListener('load',()=>{document.querySelector('.hero-btn').classList.add('animate');});
+document.querySelector('.hero-btn').addEventListener('click',()=>{document.getElementById('activities').scrollIntoView({behavior:'smooth'});});
+</script>
+
+</body>
+</html>
